@@ -1,3 +1,4 @@
+<img width="1536" height="1024" alt="ChatGPT Image 16 de set  de 2026, 11_20_42" src="https://github.com/user-attachments/assets/4d199ea9-6754-47c4-99f3-79b29c8ba5bc" />
 # quarta-do-mikrotik
 
 # Contexto do Projeto: MikroTik Scripts Semanal
