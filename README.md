@@ -63,4 +63,8 @@ mikrotik-scripts/
 
 - Um script novo publicado no repositório + post no LinkedIn, sempre no mesmo dia da semana (quarta-feira sugerida por engajamento).
 - Produzir com folga: ter 1–2 scripts prontos antes de começar a série, para não comprometer a qualidade por causa do prazo semanal.
+
+
+
+https://github.com/misterkrittin/Scripts-MikroTik
 - Formato replicável do post: título ("🔧 Script da semana: [nome]"), problema resolvido, imagem/print do script funcionando, link para o README completo, CTA leve para a próxima semana.
