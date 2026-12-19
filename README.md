@@ -11,6 +11,7 @@ Toda quarta-feira, um script RouterOS novo, testado em laboratório, documentado
 | # | Data | Tema | Pasta |
 |---|------|------|-------|
 | 001 | 19/12/2026 — validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) | Backup automático de configuração | [001-backup-automatico](001-backup-automatico/) |
+| 002 | 19/12/2026 — validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) | Monitoramento de link com Netwatch | [002-monitoramento-link](002-monitoramento-link/) |
 
 ### Conteúdo do episódio 001
 
