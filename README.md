@@ -10,12 +10,12 @@ Toda quarta-feira, um script RouterOS novo, testado em laboratório, documentado
 
 | # | Data | Tema | Pasta |
 |---|------|------|-------|
-| 001 | Em preparação | Backup automático de configuração | [001-backup-automatico](001-backup-automatico/) |
+| 001 | 19/12/2026 — validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) | Backup automático de configuração | [001-backup-automatico](001-backup-automatico/) |
 
 ### Conteúdo do episódio 001
 
 - [README do episódio](001-backup-automatico/README.md)
- - [backup-automatico.rsc](001-backup-automatico/backup-automatico.rsc) (em preparação)
+ - [backup-automatico.rsc](001-backup-automatico/backup-automatico.rsc) (validado em laboratório virtual EVE-NG/CHR, RouterOS 6.49.8, em 19/12/2026)
 
 ## Como funciona
 
