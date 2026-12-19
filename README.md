@@ -12,6 +12,11 @@ Toda quarta-feira, um script RouterOS novo, testado em laboratório, documentado
 |---|------|------|-------|
 | 001 | Em preparação | Backup automático de configuração | [001-backup-automatico](001-backup-automatico/) |
 
+### Conteúdo do episódio 001
+
+- [README do episódio](001-backup-automatico/README.md)
+ - [backup-automatico.rsc](001-backup-automatico/backup-automatico.rsc) (em preparação)
+
 ## Como funciona
 
 - Cada episódio vive na sua pasta, com o script comentado e um README próprio: problema, solução, comandos, verificação e rollback.
