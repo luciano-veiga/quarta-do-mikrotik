@@ -1,4 +1,4 @@
-# 001 — Backup automático de configuração
+# 001  Backup automático de configuração
 
 Status: validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) em 19/12/2026.
 
