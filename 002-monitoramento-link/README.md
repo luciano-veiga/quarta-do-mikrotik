@@ -1,6 +1,12 @@
 # Episódio 002 — Monitoramento de link com Netwatch
 
-Status: validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) em 19/12/2026.
+Status: ✅ validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) em 19/12/2026.
+
+**Tema:** [02 — Monitoramento e disponibilidade](../docs/temas/02-monitoramento-e-disponibilidade/) · **Script:** [monitoramento-link.rsc](monitoramento-link.rsc) · **Checklist:** [checklist-validacao.md](checklist-validacao.md) · **Rollback:** [rollback.md](rollback.md) · **Evidências:** [evidencias/](evidencias/)
+
+## Objetivo
+
+Detectar queda e retorno de um link automaticamente e deixar o evento registrado no log do roteador, sem depender de reclamação de cliente.
 
 ## O problema
 
@@ -8,6 +14,12 @@ No NOC, descobrir que um link caiu só quando o cliente liga é tarde demais.
 O MikroTik tem uma ferramenta simples para vigiar um host: o **Netwatch**.
 Ele faz ping periódico em um IP e executa um script quando o host
 responde (up) ou para de responder (down).
+
+## Cenário
+
+Um MikroTik com um link de internet (ou um host crítico na rede) que precisa ser vigiado. O Netwatch testa um IP de referência a cada 30 segundos; nas transições de estado, grava o evento no log.
+
+![Diagrama do episódio 002](imagens/diagrama-netwatch.svg)
 
 ## O que este script faz
 
@@ -20,58 +32,75 @@ responde (up) ou para de responder (down).
 - Se já existir uma entrada com o mesmo comentário, o script não
   duplica: ele avisa no log e encerra.
 
-## Antes de rodar
+## Pré-requisitos
 
-1. Edite a variável `hostAlvo` no script para o IP que você quer
-   vigiar (gateway do provedor, IP do outro lado do enlace, etc.).
-2. Faça um backup manual antes de qualquer teste:
-   `/system backup save name=antes-episodio-002`
+- MikroTik com RouterOS 6.49 ou superior
+- Acesso de escrita em Tools > Netwatch e System > Scripts
+- Um IP de referência que responda a ping pelo link monitorado
 
-## Como rodar
+## Comandos
 
-1. Envie o arquivo `monitoramento-link.rsc` para o roteador (Files).
-2. No terminal: `/import file-name=monitoramento-link.rsc`
+O script completo está em [monitoramento-link.rsc](monitoramento-link.rsc). Para vigiar outro IP, troque o valor de `hostAlvo` no arquivo antes de importar.
+
+## Como aplicar
+
+1. Baixe o arquivo `monitoramento-link.rsc` desta pasta.
+2. Envie para o MikroTik (WinBox > Files) e importe:
+
+```routeros
+/import file-name=monitoramento-link.rsc
+```
+
+Ou cole o conteúdo em System > Scripts e execute uma vez.
 
 ## Como verificar
 
-```
+```routeros
 /tool netwatch print
 /log print where message~"QUARTA-MIKROTIK"
 ```
 
-Para testar a queda em laboratório, desative a rota/interface que
-alcança o host vigiado e observe o log registrar o DOWN; reative e
-observe o UP.
+A entrada deve aparecer com `status=up` (se o host responde).
+Para testar a queda, aponte temporariamente para um IP que não
+responde ou desligue o link e aguarde até 30 segundos: o log
+deve registrar `link DOWN`. Ao religar, `link UP`.
+
+## Checklist de validação
+
+Resultado real do teste em laboratório, incluindo o que não foi testado: [checklist-validacao.md](checklist-validacao.md).
+
+## Troubleshooting
+
+| Sintoma | Causa provável | Correção |
+|---|---|---|
+| `status=down` com o link funcionando | O IP alvo não responde a ping ou a rota para ele não usa o link monitorado | Teste `/ping 8.8.8.8` no roteador e confira a rota; troque o alvo se necessário |
+| Nenhum registro no log | Script não importado ou entrada já existia (o script não duplica) | Confira `/tool netwatch print` e o log na importação |
+| Alertas de queda sem queda real | O alvo caiu, não o link — o Netwatch testa o alvo | Use um alvo estável ou monitore o gateway do provedor |
+| Demora para registrar a queda | Intervalo de teste de 30 segundos | Ajuste o `interval` da regra se precisar de detecção mais rápida |
 
 ## Rollback
 
-```
+Resumo (detalhes em [rollback.md](rollback.md)):
+
+```routeros
 /tool netwatch remove [find comment="quarta-mikrotik-002"]
 ```
 
 ## Validação em laboratório
 
-Validado em 19/12/2026 em laboratório virtual EVE-NG, nó CHR com
-RouterOS 6.49.8 (identidade PTT_SP-AS26162), com backup de segurança
-antes do teste (`antes-episodio-002.backup`):
+Testado em 19/12/2026 em laboratório virtual EVE-NG com CHR
+(Cloud Hosted Router), RouterOS 6.49.8, sem rede externa.
+A regra foi criada com sucesso; como o laboratório não tinha
+saída para a internet, o Netwatch detectou o alvo 8.8.8.8
+inacessível e gravou no log `QUARTA-MIKROTIK: link DOWN
+(8.8.8.8 inacessivel)`, confirmando o caminho de queda.
+Em seguida, a regra foi removida (rollback) e a remoção foi
+confirmada. O caminho de retorno (link UP) usa o mesmo
+mecanismo do Netwatch e pode ser testado em qualquer rede
+com internet seguindo o passo "Como verificar".
 
-- Entrada Netwatch criada vigiando 8.8.8.8 a cada 30s; sem rede externa
-  no nó, o log registrou a criação e o `link DOWN`.
-- Rodar o script de novo não duplicou a entrada: o log avisou que ela
-  já existia e nada foi alterado.
-- Apontando a entrada para um IP local do próprio roteador, o log
-  registrou `link UP`; voltando para 8.8.8.8, registrou `link DOWN`
-  de novo, validando a transição completa.
-- Rollback removeu a entrada e `/tool netwatch print` ficou vazio.
+Evidências: [evidencias/](evidencias/).
 
-Aprendizado do teste: o Netwatch já nasce em DOWN e dispara o
-down-script imediatamente na criação quando o host não responde,
-antes de completar o primeiro interval de 30s. O primeiro log de
-DOWN pode vir junto com o de criação, sem ser erro.
-
-## Ideias para os próximos episódios
-
-- 003: backup com envio por e-mail (complemento do episódio 001)
-- 004: failover simples com rotas recursivas
-- 005: lista de clientes PPPoE ativos no log, uma vez por dia
-- 006: proteção básica contra força bruta no WinBox/SSH
+> Dica: para vigiar o link de um provedor específico, troque o
+> IP alvo pelo gateway desse provedor. Assim o Netwatch testa
+> exatamente aquele caminho.
