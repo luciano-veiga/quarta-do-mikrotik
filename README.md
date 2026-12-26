@@ -10,32 +10,46 @@ Toda quarta-feira, um script RouterOS novo, testado em laboratório, documentado
 
 | # | Data | Tema | Pasta |
 |---|------|------|-------|
-| 001 | 19/12/2026 — validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) | Backup automático de configuração | [001-backup-automatico](001-backup-automatico/) |
-| 002 | 19/12/2026 — validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) | Monitoramento de link com Netwatch | [002-monitoramento-link](002-monitoramento-link/) |
+| 001 | 19/12/2026 – validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8); restauração do backup pendente de teste | Backup automático de configuração | [001-backup-automatico](001-backup-automatico/) |
+| 002 | 19/12/2026 – validado em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8) | Monitoramento de link com Netwatch | [002-monitoramento-link](002-monitoramento-link/) |
+
+Navegue também por assunto em [docs/temas](docs/temas/) — pastas numeradas por tema apontando para os episódios. O status de cada episódio, incluindo rascunhos ainda não validados, fica no [ROADMAP](ROADMAP.md).
 
 ### Conteúdo do episódio 001
 
 - [README do episódio](001-backup-automatico/README.md)
- - [backup-automatico.rsc](001-backup-automatico/backup-automatico.rsc) (validado em laboratório virtual EVE-NG/CHR, RouterOS 6.49.8, em 19/12/2026)
+- [Script backup-automatico.rsc](001-backup-automatico/backup-automatico.rsc)
+- [Checklist de validação](001-backup-automatico/checklist-validacao.md) · [Rollback](001-backup-automatico/rollback.md) · [Diagrama](001-backup-automatico/imagens/diagrama-backup.svg) · [Evidências](001-backup-automatico/evidencias/)
+
+### Conteúdo do episódio 002
+
+- [README do episódio](002-monitoramento-link/README.md)
+- [Script monitoramento-link.rsc](002-monitoramento-link/monitoramento-link.rsc)
+- [Checklist de validação](002-monitoramento-link/checklist-validacao.md) · [Rollback](002-monitoramento-link/rollback.md) · [Diagrama](002-monitoramento-link/imagens/diagrama-netwatch.svg) · [Evidências](002-monitoramento-link/evidencias/)
 
 ## Como funciona
 
-- Cada episódio vive na sua pasta, com o script comentado e um README próprio: problema, solução, comandos, verificação e rollback.
-- Tudo é testado antes em laboratório, em um MikroTik hEX S, antes de ser publicado.
-- Nenhum script usa IP, senha ou dado real de empresa. Adapte os exemplos ao seu cenário e teste em laboratório antes de aplicar em produção.
+- Cada episódio fica em sua própria pasta numerada, com README, script `.rsc`, checklist de validação, rollback, diagrama e evidências do teste em laboratório.
+- Todo script é testado antes em laboratório virtual (EVE-NG/CHR) ou no laboratório físico — ver [docs/laboratorio.md](docs/laboratorio.md).
+- Nada é publicado como validado sem teste; rascunho não ganha pasta pública (ver [ROADMAP](ROADMAP.md)).
+- Episódios novos nascem do modelo em [docs/modelos/modelo-episodio](docs/modelos/modelo-episodio/).
+- Quer contribuir ou sugerir um tema? Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+- Licença: [MIT](LICENSE).
 
 ## Laboratório
 
-- Equipamento: MikroTik hEX S
-- RouterOS: 6.49.20 (long-term)
+- MikroTik hEX S — RouterOS 6.49.20
+- EVE-NG com CHR — RouterOS 6.49.8 (validação dos episódios 001 e 002)
+
+Detalhes e como reproduzir a validação: [docs/laboratorio.md](docs/laboratorio.md).
 
 ## Sobre o autor
 
-Luciano Veiga, NOC N2 em provedor de internet, trabalhando com redes, BGP/OSPF, GPON, MikroTik, Zabbix e Grafana. AWS Certified Solutions Architect – Associate, em preparação para o CCNA.
+**Luciano Veiga da Silva** — Analista de Redes / NOC em ISP, com foco em MikroTik RouterOS, automação e operação de redes.
 
-- LinkedIn: https://www.linkedin.com/in/lucianoveiga-ti/
+- LinkedIn: https://www.linkedin.com/in/luciano-veiga-da-silva-7b1a5a1b8
 - GitHub: https://github.com/luciano-veiga
 
 ## English summary
 
-Weekly RouterOS scripts, tested in a home lab: every Wednesday a new MikroTik script, documented step by step, with verification and rollback.
+**Quarta do MikroTik** ("MikroTik Wednesday") is a weekly series of real-world RouterOS scripts for ISP networks. Every Wednesday a new script is published — lab-tested, documented command by command, with verification steps and rollback. Episode 001 covers automated configuration backup (restore test still pending); episode 002 covers link monitoring with Netwatch. Browse by topic in [docs/temas](docs/temas/) and check episode status in the [ROADMAP](ROADMAP.md). Licensed under [MIT](LICENSE).
