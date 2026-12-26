@@ -1,6 +1,6 @@
 # Checklist de validação — 001 Backup automático
 
-- **Ambiente:** EVE-NG com CHR (Cloud Hosted Router)
+- **Ambiente:** EVE-NG com CHR (Cloud Hosted Router), identidade `PTT_SP-AS26162`
 - **RouterOS:** 6.49.8
 - **Data do teste:** 19/12/2026
 - **Status:** ✅ Validado, com pendência (restauração ainda não testada)
@@ -8,8 +8,8 @@
 ## Validação registrada
 
 - [x] Script [`backup-automatico.rsc`](backup-automatico.rsc) executado em laboratório.
-- [x] Arquivo de backup binário gerado no padrão `IDENTIDADE-mmm-dd-aaaa.backup` (ex.: `CHR-backup-dec-19-2026.backup`).
-- [x] Export da configuração gerado no padrão `IDENTIDADE-mmm-dd-aaaa.rsc`.
+- [x] Backup binário gerado: `PTT_SP-AS26162-dec-19-2026.backup` (17.1 KiB).
+- [x] Export da configuração gerado: `PTT_SP-AS26162-dec-19-2026.rsc` (7.3 KiB).
 - [x] Registro `backup gerado: ...` conferido no log.
 - [x] Agendamento diário às 03:00 (`backup-diario`) criado conforme o README.
 
