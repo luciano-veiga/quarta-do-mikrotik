@@ -7,13 +7,14 @@ Este roadmap é público e honesto: só entra como **validado** o episódio que 
 | Episódio | Tema | Status | Validação registrada |
 |---|---|---|---|
 | [001 — Backup automático](001-backup-automatico/) | Operação e backup | ✅ Validado, com pendência | EVE-NG/CHR, RouterOS 6.49.8, 19/12/2026. **Restauração do backup ainda pendente de teste.** |
-| [002 — Monitoramento de link (Netwatch)](002-monitoramento-link/) | Monitoramento e disponibilidade | ✅ Validado | EVE-NG/CHR, RouterOS 6.49.8, 19/12/2026 (queda e retorno do link). |
+| [002 — Monitoramento de link (Netwatch)](002-monitoramento-link/) | Monitoramento e disponibilidade | ✅ Validado | EVE-NG/CHR, RouterOS 6.49.8, 19/12/2026. Caminho de queda (`link DOWN`) confirmado em laboratório sem rede externa; caminho de retorno (`link UP`) pelo mesmo mecanismo, a exercitar em rede com internet. |
 | 003 | A definir | 📝 Rascunho — não validado | Sem pasta pública até passar pelo checklist de validação. |
 | CGNAT | Roteamento e CGNAT | 📝 Rascunho — não validado | Sem pasta pública até passar pelo checklist de validação. |
 
 ## Pendências conhecidas
 
 - [ ] Testar a **restauração** do backup do episódio 001 em laboratório e registrar a evidência em `001-backup-automatico/evidencias/`.
+- [ ] Exercitar o caminho de retorno (`link UP`) do episódio 002 em rede com internet e registrar a evidência.
 - [ ] Validar o episódio 003 em laboratório antes de publicar a pasta.
 - [ ] Validar o tema CGNAT em laboratório antes de publicar a pasta.
 
