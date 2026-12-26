@@ -8,9 +8,10 @@
 ## Validação registrada
 
 - [x] Script [`backup-automatico.rsc`](backup-automatico.rsc) executado em laboratório.
-- [x] Arquivo de backup binário (`.backup`) gerado com nome no padrão `identidade-AAAAMMDD-HHMM.backup`.
-- [x] Export da configuração (`.rsc`) gerado com o mesmo padrão de nome.
-- [x] Registro de sucesso (`backup gerado: ...`) conferido no log.
+- [x] Arquivo de backup binário gerado no padrão `IDENTIDADE-mmm-dd-aaaa.backup` (ex.: `CHR-backup-dec-19-2026.backup`).
+- [x] Export da configuração gerado no padrão `IDENTIDADE-mmm-dd-aaaa.rsc`.
+- [x] Registro `backup gerado: ...` conferido no log.
+- [x] Agendamento diário às 03:00 (`backup-diario`) criado conforme o README.
 
 ## Não testado / pendências
 
