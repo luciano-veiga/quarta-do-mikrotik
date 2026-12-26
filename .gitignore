@@ -1,0 +1,30 @@
+# Backups e exports reais nunca vão para o repositório
+*.backup
+*.rsc.bak
+*.key
+*.pem
+*.p12
+
+# Arquivos de sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Temporários
+*.tmp
+*.log
+
+
+
+
+
+
+
+
+
+
+
+
+
