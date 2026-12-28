@@ -1,4 +1,4 @@
-<img width="1536" height="1024" alt="ChatGPT Image 16 de set de 2026, 11_20_42" src="https://github.com/user-attachments/assets/4d199ea9-6754-47c4-99f3-79b29c8ba5bc" />
+<img width="1536" height="1024" alt="Quarta do MikroTik, scripts RouterOS semanais testados em laboratório" src="https://github.com/user-attachments/assets/4d199ea9-6754-47c4-99f3-79b29c8ba5bc" />
 
 # Quarta do MikroTik
 
@@ -50,6 +50,27 @@ Detalhes e como reproduzir a validação: [docs/laboratorio.md](docs/laboratorio
 - LinkedIn: https://www.linkedin.com/in/luciano-veiga-da-silva-7b1a5a1b8
 - GitHub: https://github.com/luciano-veiga
 
+## Como rodar
+
+Escolha um episódio na tabela acima, leia o README da pasta e siga o checklist de validação antes de importar o script `.rsc` em laboratório.
+
+## O que este projeto prova
+
+Scripts RouterOS documentados comando a comando, com verificação e rollback, testados em laboratório antes da publicação.
+
+## Evidências
+
+Episódios 001 e 002 validados em laboratório virtual (EVE-NG/CHR, RouterOS 6.49.8), com checklists e rollback em cada pasta.
+
+## Limitações
+
+Validação em laboratório, não em produção; teste no seu cenário e faça backup/export antes de aplicar.
+
+## Status
+
+Série semanal em andamento, com episódios novos às quartas.
+
 ## English summary
 
 **Quarta do MikroTik** ("MikroTik Wednesday") is a weekly series of real-world RouterOS scripts for ISP networks. Every Wednesday a new script is published — lab-tested, documented command by command, with verification steps and rollback. Episode 001 covers automated configuration backup (restore test still pending); episode 002 covers link monitoring with Netwatch. Browse by topic in [docs/temas](docs/temas/) and check episode status in the [ROADMAP](ROADMAP.md). Licensed under [MIT](LICENSE).
+*Redes inteligentes. Pessoas conectadas.*
